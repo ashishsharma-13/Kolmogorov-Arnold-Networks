@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+.venv/
+.venv-linux/
+data/MNIST/
+results/checkpoints/
+results/metrics/*.json
+results/plots/*.png
+results/kan_functions/*.png
+events.out.tfevents.*

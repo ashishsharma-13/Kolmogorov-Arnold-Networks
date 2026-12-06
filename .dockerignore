@@ -1,0 +1,10 @@
+.venv/
+.venv-linux/
+__pycache__/
+*.py[cod]
+data/MNIST/
+results/checkpoints/
+results/metrics/*.json
+results/plots/*.png
+results/kan_functions/*.png
+.git/

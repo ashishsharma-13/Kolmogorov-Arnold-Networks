@@ -1,0 +1,9 @@
+# Windows/CPU-independent development dependencies.
+# For GPU work use Dockerfile or requirements-linux.txt.
+numpy
+matplotlib
+pandas
+scikit-learn
+tqdm
+tensorboard
+pyyaml

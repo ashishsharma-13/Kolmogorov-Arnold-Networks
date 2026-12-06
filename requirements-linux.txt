@@ -1,0 +1,8 @@
+# PyTorch and torchvision are supplied by the CUDA-enabled base image.
+numpy
+matplotlib
+pandas
+scikit-learn
+tqdm
+tensorboard
+pyyaml

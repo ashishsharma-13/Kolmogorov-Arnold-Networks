@@ -1,0 +1,9 @@
+services:
+  cnn-kan:
+    build: .
+    gpus: all
+    environment:
+      CNN_KAN_EXPECT_CUDA: "1"
+    volumes:
+      - .:/workspace
+    working_dir: /workspace
