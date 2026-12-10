@@ -1,0 +1,235 @@
+{
+  "phase": "phase6_kan_sensitivity",
+  "experiment": "hidden_dimension",
+  "parameter_name": "hidden_dimension",
+  "parameter_value": 64,
+  "parameter_label": "hidden_dim=64",
+  "seed": 123,
+  "model_config": {
+    "hidden_dim": 64,
+    "grid_size": 5,
+    "spline_order": 3,
+    "base_activation": "SiLU"
+  },
+  "reference_config": {
+    "hidden_dim": 16,
+    "grid_size": 5,
+    "spline_order": 3,
+    "base_activation": "SiLU"
+  },
+  "is_reference_configuration": false,
+  "dataset": {
+    "name": "MNIST",
+    "train": 54000,
+    "validation": 6000,
+    "test": 10000,
+    "split_seed": 123,
+    "shuffle_seed": 123,
+    "normalization_mean": [
+      0.1307
+    ],
+    "normalization_std": [
+      0.3081
+    ]
+  },
+  "training_config": {
+    "batch_size": 64,
+    "epochs": 5,
+    "optimizer": "adam",
+    "learning_rate": 0.001,
+    "weight_decay": 0.0001,
+    "loss": "CrossEntropyLoss",
+    "checkpoint_selection": "best_validation_accuracy"
+  },
+  "device": "cuda",
+  "timestamp_utc": "2026-12-07T07:21:39.750765+00:00",
+  "parameters": {
+    "backbone": 11167680,
+    "head": 300746,
+    "total": 11468426
+  },
+  "training_seconds": 285.51508186799947,
+  "checkpoint_size_bytes": 45961527,
+  "gpu_peak_memory_bytes": 431292928,
+  "inference_seconds_per_image": 0.00025351573749986755,
+  "inference_milliseconds_per_image": 0.25351573749986756,
+  "inference_protocol": {
+    "batch_size": 64,
+    "warmup_batches": 10,
+    "timed_batches": 50,
+    "inference_mode": true,
+    "cuda_synchronized": true
+  },
+  "best_validation_epoch": 4,
+  "best_validation_loss": 0.03332331453387936,
+  "best_validation_accuracy": 0.9896666666666667,
+  "final_training_loss": 0.04950542012981519,
+  "final_training_accuracy": 0.9852592592592593,
+  "test_loss": 0.0391975596729666,
+  "test_accuracy": 0.9888,
+  "macro_precision": 0.9888275527337598,
+  "macro_recall": 0.9886373207291544,
+  "macro_f1": 0.9886739072076522,
+  "test_errors": 112,
+  "history": {
+    "train_loss": [
+      0.13844660924706195,
+      0.06724145885943263,
+      0.06006524003945567,
+      0.05614867665532425,
+      0.04950542012981519
+    ],
+    "train_accuracy": [
+      0.9588518518518518,
+      0.9803703703703703,
+      0.9822222222222222,
+      0.9841296296296296,
+      0.9852592592592593
+    ],
+    "val_loss": [
+      0.0689193417703112,
+      0.26104498853286107,
+      0.055477790772914884,
+      0.03332331453387936,
+      0.07237064040079713
+    ],
+    "val_accuracy": [
+      0.9795,
+      0.9298333333333333,
+      0.9823333333333333,
+      0.9896666666666667,
+      0.9805
+    ],
+    "epoch_seconds": [
+      56.8987653260001,
+      56.83727536300012,
+      57.183108396000534,
+      56.617949649000366,
+      56.823342523000065
+    ]
+  },
+  "confusion_matrix": [
+    [
+      974,
+      0,
+      0,
+      1,
+      0,
+      0,
+      4,
+      1,
+      0,
+      0
+    ],
+    [
+      0,
+      1130,
+      0,
+      5,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      1030,
+      2,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      1004,
+      0,
+      3,
+      0,
+      2,
+      0,
+      1
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      980,
+      0,
+      0,
+      0,
+      1,
+      1
+    ],
+    [
+      0,
+      0,
+      0,
+      12,
+      1,
+      878,
+      1,
+      0,
+      0,
+      0
+    ],
+    [
+      4,
+      2,
+      0,
+      0,
+      7,
+      5,
+      940,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      4,
+      5,
+      1,
+      0,
+      0,
+      0,
+      1017,
+      0,
+      1
+    ],
+    [
+      1,
+      0,
+      3,
+      6,
+      0,
+      1,
+      0,
+      0,
+      962,
+      1
+    ],
+    [
+      0,
+      0,
+      2,
+      0,
+      19,
+      2,
+      0,
+      7,
+      6,
+      973
+    ]
+  ],
+  "status": "completed",
+  "reused_from": null
+}

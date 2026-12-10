@@ -1,0 +1,235 @@
+{
+  "phase": "phase6_kan_sensitivity",
+  "experiment": "hidden_dimension",
+  "parameter_name": "hidden_dimension",
+  "parameter_value": 32,
+  "parameter_label": "hidden_dim=32",
+  "seed": 42,
+  "model_config": {
+    "hidden_dim": 32,
+    "grid_size": 5,
+    "spline_order": 3,
+    "base_activation": "SiLU"
+  },
+  "reference_config": {
+    "hidden_dim": 16,
+    "grid_size": 5,
+    "spline_order": 3,
+    "base_activation": "SiLU"
+  },
+  "is_reference_configuration": false,
+  "dataset": {
+    "name": "MNIST",
+    "train": 54000,
+    "validation": 6000,
+    "test": 10000,
+    "split_seed": 42,
+    "shuffle_seed": 42,
+    "normalization_mean": [
+      0.1307
+    ],
+    "normalization_std": [
+      0.3081
+    ]
+  },
+  "training_config": {
+    "batch_size": 64,
+    "epochs": 5,
+    "optimizer": "adam",
+    "learning_rate": 0.001,
+    "weight_decay": 0.0001,
+    "loss": "CrossEntropyLoss",
+    "checkpoint_selection": "best_validation_accuracy"
+  },
+  "device": "cuda",
+  "timestamp_utc": "2026-12-07T07:01:06.495635+00:00",
+  "parameters": {
+    "backbone": 11167680,
+    "head": 150378,
+    "total": 11318058
+  },
+  "training_seconds": 283.71619103800003,
+  "checkpoint_size_bytes": 45359985,
+  "gpu_peak_memory_bytes": 428888576,
+  "inference_seconds_per_image": 0.00025290875843751335,
+  "inference_milliseconds_per_image": 0.25290875843751337,
+  "inference_protocol": {
+    "batch_size": 64,
+    "warmup_batches": 10,
+    "timed_batches": 50,
+    "inference_mode": true,
+    "cuda_synchronized": true
+  },
+  "best_validation_epoch": 5,
+  "best_validation_loss": 0.03979455871507526,
+  "best_validation_accuracy": 0.9896666666666667,
+  "final_training_loss": 0.050854418738434715,
+  "final_training_accuracy": 0.9847962962962963,
+  "test_loss": 0.030445934294722973,
+  "test_accuracy": 0.9914,
+  "macro_precision": 0.991377740690748,
+  "macro_recall": 0.991148529119368,
+  "macro_f1": 0.9912334974171626,
+  "test_errors": 86,
+  "history": {
+    "train_loss": [
+      0.1388470813460924,
+      0.06471964606946265,
+      0.056063551785769286,
+      0.05498261115230896,
+      0.050854418738434715
+    ],
+    "train_accuracy": [
+      0.9592407407407407,
+      0.9809814814814815,
+      0.9829814814814815,
+      0.9841851851851852,
+      0.9847962962962963
+    ],
+    "val_loss": [
+      0.11692072706421217,
+      0.05706492331748207,
+      0.053817121130724746,
+      0.050787562971313795,
+      0.03979455871507526
+    ],
+    "val_accuracy": [
+      0.9641666666666666,
+      0.9825,
+      0.9841666666666666,
+      0.9848333333333333,
+      0.9896666666666667
+    ],
+    "epoch_seconds": [
+      56.60326344199984,
+      56.43557070800034,
+      56.59612586200001,
+      56.62478347400065,
+      56.86552006200054
+    ]
+  },
+  "confusion_matrix": [
+    [
+      978,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      0
+    ],
+    [
+      0,
+      1132,
+      2,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      1,
+      0,
+      1029,
+      0,
+      0,
+      0,
+      0,
+      2,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      2,
+      1005,
+      0,
+      3,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      968,
+      0,
+      0,
+      1,
+      1,
+      12
+    ],
+    [
+      0,
+      0,
+      0,
+      8,
+      0,
+      881,
+      1,
+      0,
+      0,
+      2
+    ],
+    [
+      7,
+      2,
+      0,
+      1,
+      2,
+      7,
+      929,
+      0,
+      10,
+      0
+    ],
+    [
+      0,
+      2,
+      1,
+      0,
+      1,
+      0,
+      0,
+      1024,
+      0,
+      0
+    ],
+    [
+      1,
+      0,
+      5,
+      0,
+      0,
+      0,
+      0,
+      2,
+      964,
+      2
+    ],
+    [
+      0,
+      1,
+      0,
+      0,
+      3,
+      0,
+      0,
+      1,
+      0,
+      1004
+    ]
+  ],
+  "status": "completed",
+  "reused_from": null
+}

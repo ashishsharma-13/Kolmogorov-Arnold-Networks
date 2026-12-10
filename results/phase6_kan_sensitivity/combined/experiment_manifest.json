@@ -1,0 +1,200 @@
+{
+  "phase": "phase6_kan_sensitivity",
+  "timestamp_utc": "2026-12-07T07:06:44.921029+00:00",
+  "config": {
+    "seeds": [
+      42,
+      123,
+      2026
+    ],
+    "dataset": "mnist",
+    "data_dir": "data",
+    "split": {
+      "train": 54000,
+      "validation": 6000,
+      "test": 10000,
+      "split_seed": "per_run_seed",
+      "shuffle_seed": "per_run_seed"
+    },
+    "normalization": {
+      "mean": [
+        0.1307
+      ],
+      "std": [
+        0.3081
+      ]
+    },
+    "training": {
+      "batch_size": 64,
+      "epochs": 5,
+      "optimizer": "adam",
+      "learning_rate": 0.001,
+      "weight_decay": 0.0001,
+      "loss": "CrossEntropyLoss",
+      "checkpoint_selection": "best_validation_accuracy"
+    },
+    "device": "cuda",
+    "benchmark": {
+      "warmup_batches": 10,
+      "timed_batches": 50
+    },
+    "reference": {
+      "hidden_dim": 16,
+      "grid_size": 5,
+      "spline_order": 3,
+      "base_activation": "SiLU"
+    },
+    "experiments": {
+      "hidden_dimension": {
+        "values": [
+          8,
+          16,
+          32,
+          64
+        ],
+        "fixed": {
+          "grid_size": 5,
+          "spline_order": 3
+        }
+      },
+      "grid_size": {
+        "values": [
+          3,
+          5,
+          7,
+          10
+        ],
+        "fixed": {
+          "hidden_dim": 16,
+          "spline_order": 3
+        }
+      },
+      "spline_order": {
+        "values": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "fixed": {
+          "hidden_dim": 16,
+          "grid_size": 5
+        }
+      }
+    },
+    "phase5_reference_reuse": {
+      "enabled": true,
+      "metrics_dir": "results/phase5_parameter_matched/metrics",
+      "pattern": "kan_seed{seed}.json",
+      "require_equivalence": true
+    },
+    "output_dir": "results/phase6_kan_sensitivity"
+  },
+  "planned_runs": 12,
+  "completed_new_runs": 4,
+  "reused_runs": 0,
+  "failed_runs": 0,
+  "skipped_existing_runs": 8,
+  "runs": [
+    {
+      "experiment": "hidden_dimension",
+      "value": 8,
+      "seed": 42,
+      "run_id": "hidden_dimension_8_seed42",
+      "status": "skipped_existing",
+      "path": "results/phase6_kan_sensitivity/hidden_dimension/metrics/hidden_dimension_8_seed42.json"
+    },
+    {
+      "experiment": "hidden_dimension",
+      "value": 8,
+      "seed": 123,
+      "run_id": "hidden_dimension_8_seed123",
+      "status": "skipped_existing",
+      "path": "results/phase6_kan_sensitivity/hidden_dimension/metrics/hidden_dimension_8_seed123.json"
+    },
+    {
+      "experiment": "hidden_dimension",
+      "value": 8,
+      "seed": 2026,
+      "run_id": "hidden_dimension_8_seed2026",
+      "status": "skipped_existing",
+      "path": "results/phase6_kan_sensitivity/hidden_dimension/metrics/hidden_dimension_8_seed2026.json"
+    },
+    {
+      "experiment": "hidden_dimension",
+      "value": 16,
+      "seed": 42,
+      "run_id": "hidden_dimension_16_seed42",
+      "status": "skipped_existing",
+      "path": "results/phase6_kan_sensitivity/hidden_dimension/metrics/hidden_dimension_16_seed42.json"
+    },
+    {
+      "experiment": "hidden_dimension",
+      "value": 16,
+      "seed": 123,
+      "run_id": "hidden_dimension_16_seed123",
+      "status": "skipped_existing",
+      "path": "results/phase6_kan_sensitivity/hidden_dimension/metrics/hidden_dimension_16_seed123.json"
+    },
+    {
+      "experiment": "hidden_dimension",
+      "value": 16,
+      "seed": 2026,
+      "run_id": "hidden_dimension_16_seed2026",
+      "status": "skipped_existing",
+      "path": "results/phase6_kan_sensitivity/hidden_dimension/metrics/hidden_dimension_16_seed2026.json"
+    },
+    {
+      "experiment": "hidden_dimension",
+      "value": 32,
+      "seed": 42,
+      "run_id": "hidden_dimension_32_seed42",
+      "status": "skipped_existing",
+      "path": "results/phase6_kan_sensitivity/hidden_dimension/metrics/hidden_dimension_32_seed42.json"
+    },
+    {
+      "experiment": "hidden_dimension",
+      "value": 32,
+      "seed": 123,
+      "run_id": "hidden_dimension_32_seed123",
+      "status": "skipped_existing",
+      "path": "results/phase6_kan_sensitivity/hidden_dimension/metrics/hidden_dimension_32_seed123.json"
+    },
+    {
+      "experiment": "hidden_dimension",
+      "value": 32,
+      "seed": 2026,
+      "run_id": "hidden_dimension_32_seed2026",
+      "reuse_note": "not_reference",
+      "status": "completed",
+      "path": "results/phase6_kan_sensitivity/hidden_dimension/metrics/hidden_dimension_32_seed2026.json"
+    },
+    {
+      "experiment": "hidden_dimension",
+      "value": 64,
+      "seed": 42,
+      "run_id": "hidden_dimension_64_seed42",
+      "reuse_note": "not_reference",
+      "status": "completed",
+      "path": "results/phase6_kan_sensitivity/hidden_dimension/metrics/hidden_dimension_64_seed42.json"
+    },
+    {
+      "experiment": "hidden_dimension",
+      "value": 64,
+      "seed": 123,
+      "run_id": "hidden_dimension_64_seed123",
+      "reuse_note": "not_reference",
+      "status": "completed",
+      "path": "results/phase6_kan_sensitivity/hidden_dimension/metrics/hidden_dimension_64_seed123.json"
+    },
+    {
+      "experiment": "hidden_dimension",
+      "value": 64,
+      "seed": 2026,
+      "run_id": "hidden_dimension_64_seed2026",
+      "reuse_note": "not_reference",
+      "status": "completed",
+      "path": "results/phase6_kan_sensitivity/hidden_dimension/metrics/hidden_dimension_64_seed2026.json"
+    }
+  ]
+}

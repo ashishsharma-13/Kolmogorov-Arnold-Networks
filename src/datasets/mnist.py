@@ -11,7 +11,9 @@ MNIST_MEAN = (0.1307,)
 MNIST_STD = (0.3081,)
 
 
-def get_mnist_loaders(data_dir="data", batch_size=64, seed=42, num_workers=0):
+def get_mnist_loaders(
+    data_dir="data", batch_size=64, seed=42, num_workers=0, shuffle_seed=None
+):
     """Download MNIST as needed and return 54k/6k/10k train/validation/test loaders."""
     transform = transforms.Compose([
         transforms.ToTensor(),
@@ -30,8 +32,12 @@ def get_mnist_loaders(data_dir="data", batch_size=64, seed=42, num_workers=0):
         "num_workers": num_workers,
         "pin_memory": torch.cuda.is_available(),
     }
+    train_common = dict(common)
+    if shuffle_seed is not None:
+        # Keep minibatch order independent of model parameter initialization.
+        train_common["generator"] = torch.Generator().manual_seed(shuffle_seed)
     return (
-        DataLoader(train, shuffle=True, **common),
+        DataLoader(train, shuffle=True, **train_common),
         DataLoader(validation, shuffle=False, **common),
         DataLoader(test, shuffle=False, **common),
     )

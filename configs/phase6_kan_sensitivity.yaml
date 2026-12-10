@@ -1,0 +1,47 @@
+# Phase 6: KAN parameter sensitivity analysis (MNIST only).
+# Reference = Phase 5 KAN config (hidden_dim=16, grid_size=5, spline_order=3).
+seeds: [42, 123, 2026]
+dataset: mnist
+data_dir: data
+split:
+  train: 54000
+  validation: 6000
+  test: 10000
+  split_seed: "per_run_seed"   # matches Phase 5 actual implementation
+  shuffle_seed: "per_run_seed" # matches Phase 5 actual implementation
+normalization:
+  mean: [0.1307]
+  std: [0.3081]
+training:
+  batch_size: 64
+  epochs: 5
+  optimizer: adam
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  loss: CrossEntropyLoss
+  checkpoint_selection: best_validation_accuracy
+device: cuda
+benchmark:
+  warmup_batches: 10
+  timed_batches: 50
+reference:
+  hidden_dim: 16
+  grid_size: 5
+  spline_order: 3
+  base_activation: SiLU
+experiments:
+  hidden_dimension:
+    values: [8, 16, 32, 64]
+    fixed: {grid_size: 5, spline_order: 3}
+  grid_size:
+    values: [3, 5, 7, 10]
+    fixed: {hidden_dim: 16, spline_order: 3}
+  spline_order:
+    values: [1, 2, 3, 4]
+    fixed: {hidden_dim: 16, grid_size: 5}
+phase5_reference_reuse:
+  enabled: true
+  metrics_dir: results/phase5_parameter_matched/metrics
+  pattern: "kan_seed{seed}.json"
+  require_equivalence: true
+output_dir: results/phase6_kan_sensitivity

@@ -1,0 +1,235 @@
+{
+  "phase": "phase6_kan_sensitivity",
+  "experiment": "hidden_dimension",
+  "parameter_name": "hidden_dimension",
+  "parameter_value": 32,
+  "parameter_label": "hidden_dim=32",
+  "seed": 123,
+  "model_config": {
+    "hidden_dim": 32,
+    "grid_size": 5,
+    "spline_order": 3,
+    "base_activation": "SiLU"
+  },
+  "reference_config": {
+    "hidden_dim": 16,
+    "grid_size": 5,
+    "spline_order": 3,
+    "base_activation": "SiLU"
+  },
+  "is_reference_configuration": false,
+  "dataset": {
+    "name": "MNIST",
+    "train": 54000,
+    "validation": 6000,
+    "test": 10000,
+    "split_seed": 123,
+    "shuffle_seed": 123,
+    "normalization_mean": [
+      0.1307
+    ],
+    "normalization_std": [
+      0.3081
+    ]
+  },
+  "training_config": {
+    "batch_size": 64,
+    "epochs": 5,
+    "optimizer": "adam",
+    "learning_rate": 0.001,
+    "weight_decay": 0.0001,
+    "loss": "CrossEntropyLoss",
+    "checkpoint_selection": "best_validation_accuracy"
+  },
+  "device": "cuda",
+  "timestamp_utc": "2026-12-07T07:06:05.793645+00:00",
+  "parameters": {
+    "backbone": 11167680,
+    "head": 150378,
+    "total": 11318058
+  },
+  "training_seconds": 285.8433776940001,
+  "checkpoint_size_bytes": 45360055,
+  "gpu_peak_memory_bytes": 428888576,
+  "inference_seconds_per_image": 0.0002524373593752216,
+  "inference_milliseconds_per_image": 0.2524373593752216,
+  "inference_protocol": {
+    "batch_size": 64,
+    "warmup_batches": 10,
+    "timed_batches": 50,
+    "inference_mode": true,
+    "cuda_synchronized": true
+  },
+  "best_validation_epoch": 4,
+  "best_validation_loss": 0.0495798287242651,
+  "best_validation_accuracy": 0.9841666666666666,
+  "final_training_loss": 0.04878374794801628,
+  "final_training_accuracy": 0.985574074074074,
+  "test_loss": 0.05324087822586298,
+  "test_accuracy": 0.9828,
+  "macro_precision": 0.9834210462486688,
+  "macro_recall": 0.982633969753433,
+  "macro_f1": 0.9827733473746804,
+  "test_errors": 172,
+  "history": {
+    "train_loss": [
+      0.13778000270878826,
+      0.06317437843205752,
+      0.05693016736450847,
+      0.05170877073967346,
+      0.04878374794801628
+    ],
+    "train_accuracy": [
+      0.9594444444444444,
+      0.981037037037037,
+      0.9831666666666666,
+      0.9842777777777778,
+      0.985574074074074
+    ],
+    "val_loss": [
+      0.10415335403879483,
+      0.05648345424234867,
+      0.11471118878821532,
+      0.0495798287242651,
+      0.05350832967211803
+    ],
+    "val_accuracy": [
+      0.9676666666666667,
+      0.9828333333333333,
+      0.9618333333333333,
+      0.9841666666666666,
+      0.984
+    ],
+    "epoch_seconds": [
+      57.65696358900004,
+      56.60446387899992,
+      56.85171907399945,
+      56.80474274199969,
+      56.938887223000165
+    ]
+  },
+  "confusion_matrix": [
+    [
+      974,
+      0,
+      0,
+      0,
+      0,
+      0,
+      4,
+      2,
+      0,
+      0
+    ],
+    [
+      0,
+      1130,
+      0,
+      3,
+      0,
+      0,
+      0,
+      2,
+      0,
+      0
+    ],
+    [
+      0,
+      4,
+      1008,
+      9,
+      0,
+      0,
+      2,
+      9,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      1006,
+      0,
+      3,
+      0,
+      1,
+      0,
+      0
+    ],
+    [
+      0,
+      2,
+      0,
+      0,
+      973,
+      0,
+      3,
+      0,
+      2,
+      2
+    ],
+    [
+      1,
+      0,
+      0,
+      9,
+      0,
+      881,
+      1,
+      0,
+      0,
+      0
+    ],
+    [
+      4,
+      0,
+      0,
+      0,
+      0,
+      4,
+      949,
+      0,
+      1,
+      0
+    ],
+    [
+      0,
+      4,
+      4,
+      1,
+      3,
+      0,
+      0,
+      1016,
+      0,
+      0
+    ],
+    [
+      1,
+      0,
+      1,
+      50,
+      0,
+      6,
+      2,
+      0,
+      913,
+      1
+    ],
+    [
+      1,
+      0,
+      1,
+      12,
+      7,
+      0,
+      0,
+      8,
+      2,
+      978
+    ]
+  ],
+  "status": "completed",
+  "reused_from": null
+}

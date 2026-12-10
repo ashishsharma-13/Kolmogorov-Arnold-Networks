@@ -1,0 +1,248 @@
+{
+  "phase": "phase6_kan_sensitivity",
+  "experiment": "hidden_dimension",
+  "parameter_name": "hidden_dimension",
+  "parameter_value": 16,
+  "parameter_label": "hidden_dim=16",
+  "seed": 2026,
+  "model_config": {
+    "hidden_dim": 16,
+    "grid_size": 5,
+    "spline_order": 3,
+    "base_activation": "SiLU"
+  },
+  "reference_config": {
+    "hidden_dim": 16,
+    "grid_size": 5,
+    "spline_order": 3,
+    "base_activation": "SiLU"
+  },
+  "is_reference_configuration": true,
+  "dataset": {
+    "name": "MNIST",
+    "train": 54000,
+    "validation": 6000,
+    "test": 10000,
+    "split_seed": 2026,
+    "shuffle_seed": 2026,
+    "normalization_mean": [
+      0.1307
+    ],
+    "normalization_std": [
+      0.3081
+    ]
+  },
+  "training_config": {
+    "batch_size": 64,
+    "epochs": 5,
+    "optimizer": "adam",
+    "learning_rate": 0.001,
+    "weight_decay": 0.0001,
+    "loss": "CrossEntropyLoss",
+    "checkpoint_selection": "best_validation_accuracy"
+  },
+  "device": "cuda",
+  "timestamp_utc": "2026-12-07T06:07:00.752234+00:00",
+  "parameters": {
+    "backbone": 11167680,
+    "head": 75194,
+    "total": 11242874
+  },
+  "training_seconds": 302.6789097619999,
+  "checkpoint_size_bytes": 45057181,
+  "gpu_peak_memory_bytes": 474155520,
+  "inference_seconds_per_image": 0.00025107421656244354,
+  "inference_milliseconds_per_image": 0.25107421656244355,
+  "inference_protocol": {
+    "batch_size": 64,
+    "warmup_batches": 10,
+    "timed_batches": 50,
+    "inference_mode": true,
+    "cuda_synchronized": true
+  },
+  "best_validation_epoch": 5,
+  "best_validation_loss": 0.050340477806826434,
+  "best_validation_accuracy": 0.9841666666666666,
+  "final_training_loss": 0.04860194045615693,
+  "final_training_accuracy": 0.9857962962962963,
+  "test_loss": 0.04276744922380894,
+  "test_accuracy": 0.988,
+  "macro_precision": 0.9879707565645857,
+  "macro_recall": 0.9879175585710256,
+  "macro_f1": 0.9878819461274599,
+  "test_errors": 120,
+  "history": {
+    "train_loss": [
+      0.13468556000368187,
+      0.06584183564064679,
+      0.05591792254563835,
+      0.054795805360156075,
+      0.04860194045615693
+    ],
+    "train_accuracy": [
+      0.9610925925925926,
+      0.9804259259259259,
+      0.9840555555555556,
+      0.9834814814814815,
+      0.9857962962962963
+    ],
+    "val_loss": [
+      0.12614968964457512,
+      0.08162753549714884,
+      0.08760318040351073,
+      0.0643059667845567,
+      0.050340477806826434
+    ],
+    "val_accuracy": [
+      0.966,
+      0.9735,
+      0.9726666666666667,
+      0.9825,
+      0.9841666666666666
+    ],
+    "epoch_seconds": [
+      68.97437915,
+      68.85194704199967,
+      64.39727906500002,
+      49.762656074000006,
+      49.82593378599995
+    ]
+  },
+  "confusion_matrix": [
+    [
+      978,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0
+    ],
+    [
+      0,
+      1128,
+      3,
+      0,
+      0,
+      2,
+      1,
+      1,
+      0,
+      0
+    ],
+    [
+      3,
+      0,
+      1023,
+      0,
+      0,
+      0,
+      0,
+      6,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      5,
+      1000,
+      0,
+      4,
+      0,
+      1,
+      0,
+      0
+    ],
+    [
+      2,
+      0,
+      0,
+      0,
+      976,
+      0,
+      2,
+      0,
+      0,
+      2
+    ],
+    [
+      2,
+      0,
+      0,
+      4,
+      0,
+      884,
+      1,
+      1,
+      0,
+      0
+    ],
+    [
+      6,
+      2,
+      0,
+      0,
+      1,
+      0,
+      949,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      2,
+      2,
+      1,
+      0,
+      0,
+      0,
+      1022,
+      0,
+      1
+    ],
+    [
+      4,
+      0,
+      4,
+      4,
+      5,
+      3,
+      7,
+      1,
+      939,
+      7
+    ],
+    [
+      8,
+      0,
+      0,
+      0,
+      14,
+      2,
+      0,
+      4,
+      0,
+      981
+    ]
+  ],
+  "status": "reused_phase5",
+  "reused_from": "results/phase5_parameter_matched/metrics/kan_seed2026.json",
+  "reused_checkpoint_copy": "results/phase6_kan_sensitivity/hidden_dimension/checkpoints/hidden_dimension_16_seed2026_reused_phase5.pt",
+  "reused_log_copy": "results/phase6_kan_sensitivity/hidden_dimension/logs/hidden_dimension_16_seed2026_reused_phase5.log",
+  "reuse_equivalence": {
+    "verified": true,
+    "reasons": [
+      "all checks passed"
+    ],
+    "expected_parameters": {
+      "backbone": 11167680,
+      "head": 75194,
+      "total": 11242874
+    }
+  }
+}
